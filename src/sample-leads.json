@@ -1,0 +1,82 @@
+[
+    {
+        "id":  1,
+        "business_name":  "Sample Spa One",
+        "area":  "Lekki",
+        "niche":  "Spa",
+        "gap":  "No website; Instagram bio has no booking link",
+        "draft_message":  "Hello Sample Spa One team, this is a sample message for layout testing only. We noticed: no website; Instagram bio has no booking link. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0001",
+        "status":  "drafted"
+    },
+    {
+        "id":  2,
+        "business_name":  "Sample Salon Two",
+        "area":  "Ikeja",
+        "niche":  "Salon",
+        "gap":  "Website loads slowly and has no WhatsApp button",
+        "draft_message":  "Hello Sample Salon Two team, this is a sample message for layout testing only. We noticed: website loads slowly and has no whatsapp button. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0002",
+        "status":  "drafted"
+    },
+    {
+        "id":  3,
+        "business_name":  "Sample Gym Three",
+        "area":  "Yaba",
+        "niche":  "Gym",
+        "gap":  "No online class timetable",
+        "draft_message":  "Hello Sample Gym Three team, this is a sample message for layout testing only. We noticed: no online class timetable. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0003",
+        "status":  "sent"
+    },
+    {
+        "id":  4,
+        "business_name":  "Sample Clinic Four",
+        "area":  "Victoria Island",
+        "niche":  "Clinic",
+        "gap":  "Opening hours differ between Google and Instagram",
+        "draft_message":  "Hello Sample Clinic Four team, this is a sample message for layout testing only. We noticed: opening hours differ between Google and Instagram. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0004",
+        "status":  "replied"
+    },
+    {
+        "id":  5,
+        "business_name":  "Sample Bakery Five",
+        "area":  "Surulere",
+        "niche":  "Bakery",
+        "gap":  "No online ordering page",
+        "draft_message":  "Hello Sample Bakery Five team, this is a sample message for layout testing only. We noticed: no online ordering page. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0005",
+        "status":  "drafted"
+    },
+    {
+        "id":  6,
+        "business_name":  "Sample Studio Six",
+        "area":  "Ajah",
+        "niche":  "Photo studio",
+        "gap":  "Portfolio is only on Instagram, no enquiry form",
+        "draft_message":  "Hello Sample Studio Six team, this is a sample message for layout testing only. We noticed: portfolio is only on Instagram, no enquiry form. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0006",
+        "status":  "won"
+    },
+    {
+        "id":  7,
+        "business_name":  "Sample Lounge Seven",
+        "area":  "Ikeja",
+        "niche":  "Lounge",
+        "gap":  "No menu or reservation page",
+        "draft_message":  "Hello Sample Lounge Seven team, this is a sample message for layout testing only. We noticed: no menu or reservation page. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0007",
+        "status":  "dropped"
+    },
+    {
+        "id":  8,
+        "business_name":  "Sample Boutique Eight",
+        "area":  "Lekki",
+        "niche":  "Boutique",
+        "gap":  "Online shop has no delivery information",
+        "draft_message":  "Hello Sample Boutique Eight team, this is a sample message for layout testing only. We noticed: online shop has no delivery information. Would a short call this week suit you?",
+        "whatsapp":  "+234 000 000 0008",
+        "status":  "drafted"
+    }
+]
