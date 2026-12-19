@@ -27,3 +27,17 @@ dist-ssr
 .env
 .env.*
 proof/
+
+# Real lead data never goes in the repo: only src/sample-leads.json is allowed
+*.csv
+*.json
+!package.json
+!package-lock.json
+!tsconfig*.json
+!.oxlintrc.json
+!src/sample-leads.json
+
+# Amplify local state and secrets
+.secrets/
+amplify.local.json
+.amplify/

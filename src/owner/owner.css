@@ -1,0 +1,139 @@
+.banner-real {
+  background: #15803d;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.signout {
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.notice {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #e0f2fe;
+  color: #0c4a6e;
+  font-size: 0.9rem;
+}
+.notice.error {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+.signin {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+.signin h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.signin label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.signin input {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+}
+.primary {
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  cursor: pointer;
+}
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.linklike {
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #1d4ed8;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.stat {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+}
+.stat dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+}
+.stat dd {
+  margin: 2px 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.import {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+.import summary {
+  min-height: 32px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hint {
+  font-size: 0.8rem;
+  color: #475569;
+}
+.preview-rows {
+  margin: 6px 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+.wa {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #15803d;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "lgnd-lead-review",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  // "/" is the public demo, "/owner" the signed-in app: both are served by index.html
+  "spa_fallback": "/index.html",
+  "backend": {
+    "auth": {
+      "appName": "LGND Lead Review",
+      // invite-only: the owner account is created with `backend user create`, never by sign-up
+      "emailAndPassword": { "enabled": true, "disableSignUp": true }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}
