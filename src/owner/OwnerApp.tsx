@@ -4,11 +4,11 @@ import '../App.css'
 import './owner.css'
 import { backend, isBackendConfigured } from './backend'
 import {
-  CHUNK_SIZE,
-  chunk,
+  toUpsertGroups,
   countImportedUpdated,
   MAX_FILE_BYTES,
   parseLeadFile,
+  type LeadRow,
   type ParseResult,
 } from './import'
 import { STATUSES, countByStatus, isStatus, replyRate, waLink, type Status } from './stats'
@@ -435,13 +435,13 @@ function ImportPanel({ existingIds, onDone }: { existingIds: ReadonlySet<string>
     let imported = 0
     let updated = 0
     let failed: string | undefined
-    for (const rows of chunk(parsed.valid, CHUNK_SIZE)) {
+    for (const rows of toUpsertGroups(parsed.valid)) {
       const { error } = await backend().from('leads').upsert(rows, { onConflict: 'lead_id' })
       if (error) {
         failed = error.message
         break
       }
-      const c = countImportedUpdated(rows, existingIds)
+      const c = countImportedUpdated(rows as LeadRow[], existingIds)
       imported += c.imported
       updated += c.updated
     }
@@ -458,7 +458,7 @@ function ImportPanel({ existingIds, onDone }: { existingIds: ReadonlySet<string>
       <summary>Import leads</summary>
       <p className="hint">
         CSV or JSON with columns lead_id, name (both required), area, niche, gap, whatsapp_draft,
-        whatsapp_number, run_tag. A lead_id already in the database is updated.
+        whatsapp_number, run_tag. A lead_id already in the database is updated; an empty cell keeps the stored value.
       </p>
       <input
         type="file"

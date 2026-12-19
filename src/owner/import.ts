@@ -197,3 +197,24 @@ export function countImportedUpdated(valid: LeadRow[], existingIds: ReadonlySet<
   for (const row of valid) if (existingIds.has(row.lead_id)) updated++
   return { imported: valid.length - updated, updated }
 }
+
+/**
+ * Builds upsert payloads that never overwrite stored data with an empty cell.
+ * A bulk upsert fills any key missing from some rows with null, so rows are grouped by the
+ * set of columns they actually have and each group is sent on its own: a column left out of
+ * a payload is not touched on update. Empty cells are dropped; lead_id and name always stay.
+ */
+export function toUpsertGroups(valid: LeadRow[], size: number = CHUNK_SIZE): Array<Array<Partial<LeadRow>>> {
+  const groups = new Map<string, Array<Partial<LeadRow>>>()
+  for (const row of valid) {
+    const payload: Partial<LeadRow> = {}
+    for (const col of LEAD_COLUMNS) {
+      if (row[col] !== null && row[col] !== undefined) payload[col] = row[col]
+    }
+    const key = Object.keys(payload).sort().join(',')
+    const group = groups.get(key) ?? []
+    group.push(payload)
+    groups.set(key, group)
+  }
+  return [...groups.values()].flatMap((g) => chunk(g, size))
+}

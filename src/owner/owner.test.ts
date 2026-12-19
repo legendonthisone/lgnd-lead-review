@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHUNK_SIZE, chunk, countImportedUpdated, parseCsv, parseCsvLeads, parseJsonLeads, parseLeadFile } from './import'
+import { CHUNK_SIZE, chunk, countImportedUpdated, parseCsv, parseCsvLeads, parseJsonLeads, parseLeadFile, toUpsertGroups } from './import'
 import { countByStatus, replyRate, waLink } from './stats'
 
 // Sample data only: invented names and 000 numbers.
@@ -136,5 +136,33 @@ describe('wa.me link', () => {
     expect(waLink(null, 'x')).toBeNull()
     expect(waLink('n/a', 'x')).toBeNull()
     expect(waLink('+2340000000001', null)).toBe('https://wa.me/2340000000001')
+  })
+})
+
+describe('upsert payloads keep stored values', () => {
+  it('drops empty cells so an update never writes null over existing data', () => {
+    const r = parseCsvLeads(`${HEADER}\nS-1,Sample One,,Spa,,,,\n`)
+    const [group] = toUpsertGroups(r.valid)
+    expect(group).toEqual([{ lead_id: 'S-1', name: 'Sample One', niche: 'Spa' }])
+    expect(Object.keys(group[0])).not.toContain('area')
+    expect(JSON.stringify(group)).not.toContain('null')
+  })
+
+  it('groups rows by their set of columns so no payload mixes missing keys', () => {
+    const r = parseCsvLeads(`lead_id,name,area\nS-1,One,Lekki\nS-2,Two,\nS-3,Three,Ikeja\n`)
+    const groups = toUpsertGroups(r.valid)
+    expect(groups).toHaveLength(2)
+    for (const g of groups) {
+      const keys = new Set(g.map((row) => Object.keys(row).sort().join(',')))
+      expect(keys.size).toBe(1)
+    }
+    expect(groups.flat().map((x) => x.lead_id).sort()).toEqual(['S-1', 'S-2', 'S-3'])
+  })
+
+  it('always keeps lead_id and name, and still chunks large groups', () => {
+    const csv = 'lead_id,name\n' + Array.from({ length: CHUNK_SIZE + 1 }, (_, i) => `S-${i},Sample ${i}`).join('\n')
+    const groups = toUpsertGroups(parseCsvLeads(csv).valid)
+    expect(groups.map((g) => g.length)).toEqual([CHUNK_SIZE, 1])
+    expect(groups[0][0]).toEqual({ lead_id: 'S-0', name: 'Sample 0' })
   })
 })
